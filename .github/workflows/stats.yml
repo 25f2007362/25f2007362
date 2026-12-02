@@ -1,0 +1,149 @@
+name: Emerald Stats
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 18 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: midnight-snake
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Generate Emerald statistics
+        env:
+          PROFILE_OWNER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYTHON'
+          """Build static SVG cards from GitHub's API; no external image host."""
+          import os, json, urllib.request, urllib.error, html, datetime as dt
+          from collections import Counter
+          from pathlib import Path
+
+          OUT = Path('assets')
+          BG, BORDER, FG, ACCENT, MUTED = '#0b2018', '#24563d', '#e2fbea', '#86efac', '#9fc7ad'
+          GREENS = ['#143627', '#205c3d', '#238b50', '#34d399', '#a3e635']
+
+          def gql(query, variables):
+              req = urllib.request.Request('https://api.github.com/graphql',
+                  data=json.dumps({'query': query, 'variables': variables}).encode(),
+                  headers={'Authorization': 'Bearer '+os.environ['GITHUB_TOKEN'], 'Content-Type':'application/json', 'User-Agent':'emerald-profile'})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  result = json.load(r)
+              if result.get('errors'):
+                  raise RuntimeError(result['errors'])
+              return result['data']['user']
+
+          def text(x,y,value,size=15,color=FG,weight='normal',anchor='start'):
+              return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(value))}</text>'
+
+          def rect(x,y,w,h,fill,rx=5):
+              return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"/>'
+
+          def svg(w,h,title,body):
+              return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{html.escape(title)}</title>'
+                  f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="15" fill="{BG}" stroke="{BORDER}"/>'
+                  f'<g font-family="Arial, sans-serif">{text(24,32,title,18,ACCENT,"bold")}{body}</g></svg>')
+
+          def fetch(login):
+              user = gql('''query($login:String!){user(login:$login){ followers{totalCount} contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}}}}''', {'login':login})
+              # Public REST endpoints also work without cross-repository token access.
+              from urllib.parse import quote
+              def rest(path):
+                  req=urllib.request.Request('https://api.github.com'+path, headers={
+                      'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],
+                      'Accept':'application/vnd.github+json','User-Agent':'emerald-profile'})
+                  try:
+                      with urllib.request.urlopen(req,timeout=60) as r:
+                          return json.load(r)
+                  except urllib.error.HTTPError as e:
+                      if e.code not in (403,404): raise
+                      req.remove_header('Authorization')
+                      with urllib.request.urlopen(req,timeout=60) as r:
+                          return json.load(r)
+              repos=[]; page=1
+              while True:
+                  batch=rest(f'/users/{quote(login,safe="")}/repos?type=owner&per_page=100&page={page}')
+                  for r in batch:
+                      if r['fork'] or r['private']: continue
+                      languages=rest(f'/repos/{quote(login,safe="")}/{quote(r["name"],safe="")}/languages')
+                      repos.append({'stargazerCount':r['stargazers_count'], 'forkCount':r['forks_count'],
+                          'languages':{'edges':[{'size':size,'node':{'name':name}} for name,size in languages.items()]}})
+                  if len(batch)<100: break
+                  page+=1
+              return user,repos
+
+          def render(user,repos):
+              cal=user['contributionsCollection']['contributionCalendar']; weeks=cal['weeks']
+              days=sorted((d['date'],d['contributionCount']) for w in weeks for d in w['contributionDays'] if d['date'] <= dt.datetime.now(dt.timezone.utc).date().isoformat())
+              current=best=run=0; prev=None
+              for day,n in days:
+                  date=dt.date.fromisoformat(day)
+                  run=(run+1 if prev and date-prev==dt.timedelta(days=1) else 1) if n else 0
+                  best=max(best,run); prev=date
+              # Allow the latest calendar day to be incomplete, like the usual streak convention.
+              for _,n in reversed(days[:-1] if days and not days[-1][1] else days):
+                  if not n: break
+                  current+=1
+              items=[('Contributions / year',cal['totalContributions']),('Current streak / days',current),('Longest streak / days',best),('Public repositories',len(repos)),('Stars earned',sum(r['stargazerCount'] for r in repos)),('Followers',user['followers']['totalCount'])]
+              body=''
+              for i,(label,value) in enumerate(items):
+                  x=24+(i%2)*232;y=65+(i//2)*63
+                  body+=rect(x,y-14,212,53,'#102c20',8)+text(x+11,y+8,f'{value:,}',22,ACCENT,'bold')+text(x+11,y+29,label,12,MUTED)
+              stats=svg(500,265,'BATTLE STATISTICS',body)
+              langs=Counter()
+              for r in repos:
+                  for edge in r['languages']['edges']: langs[edge['node']['name']]+=edge['size']
+              total=sum(langs.values()); body=''; top=langs.most_common(5)
+              if total:
+                  other=total-sum(n for _,n in top)
+                  if other: top.append(('Other',other))
+                  x=24; palette=['#86efac','#34d399','#a3e635','#22c55e','#059669','#4d7c59']
+                  for i,(lang,n) in enumerate(top):
+                      w=452*n/total; body+=rect(round(x,2),54,round(w,2),13,palette[i],0);x+=w
+                      y=90+i*27; body+=rect(24,y-10,10,10,palette[i],2)+text(43,y,lang,13)+text(476,y,f'{100*n/total:.1f}%',13,MUTED,anchor='end')
+              else: body=text(250,133,'No public language data yet',14,MUTED,anchor='middle')
+              body+=text(24,248,'Language share by bytes / public non-fork repositories',11,MUTED)
+              languages=svg(500,265,'THE ARSENAL / LANGUAGES',body)
+              peak=max([n for _,n in days] or [0]);body=text(24,58,f'{cal["totalContributions"]:,} visible contributions / past year',13,MUTED)
+              for i,w in enumerate(weeks):
+                  for d in w['contributionDays']:
+                      n=d['contributionCount']; level=min(4,1+int(3*n/max(1,peak))) if n else 0
+                      body+=rect(52+i*17,83+d['weekday']*17,14,14,GREENS[level],3)
+                  if i%5==0 and w['contributionDays']:
+                      date=dt.date.fromisoformat(w['contributionDays'][0]['date']);body+=text(52+i*17,77,date.strftime('%b'),10,MUTED)
+              for y,label in [(1,'Mon'),(3,'Wed'),(5,'Fri')]:body+=text(44,94+y*17,label,10,MUTED,anchor='end')
+              body+=text(775,225,'Less',11,MUTED)
+              for i,c in enumerate(GREENS):body+=rect(808+i*17,214,14,14,c,3)
+              body+=text(900,225,'More',11,MUTED)+text(24,225,'Every commit is another chapter.',12,MUTED)
+              activity=svg(1000,246,'THE PATH OF PROGRESS',body)
+              return {'stats.svg':stats,'languages.svg':languages,'activity.svg':activity}
+
+          if __name__=='__main__':
+              cards=render(*fetch(os.environ['PROFILE_OWNER']))
+              OUT.mkdir(exist_ok=True)
+              for name,content in cards.items(): (OUT/name).write_text(content,encoding='utf-8')
+          PYTHON
+      - name: Publish statistics
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/stats.svg assets/languages.svg assets/activity.svg
+          if git diff --cached --quiet; then
+            echo 'Statistics are already current.'
+          else
+            git commit -m 'Refresh Emerald statistics'
+            git pull --rebase origin "${{ github.event.repository.default_branch }}"
+            git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          fi
