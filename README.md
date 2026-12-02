@@ -1,115 +1,95 @@
-<!-- Emerald Arc • Replace YOUR_GITHUB_USERNAME everywhere with your GitHub handle. -->
 <div align="center">
-  <img width="100%" src="./assets/midnight.svg" alt="Abhay — The Emerald Arc, an animated moonlit anime-inspired scene" />
-  <br/>
-  <a href="https://github.com/25f2007362">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=20&amp;duration=3200&amp;pause=900&amp;color=86EFAC&amp;center=true&amp;vCenter=true&amp;width=650&amp;lines=Initializing+the+next+arc...;Turning+raw+data+into+intelligence.;Train.+Fail.+Tune.+Repeat.;Building+things+that+think." alt="Animated developer taglines" />
-  </a>
-  <br/>
-  <img src="https://img.shields.io/badge/ARC-ALWAYS%20LEARNING-34D399?style=for-the-badge&amp;labelColor=0B2018" alt="Always learning" />
-  <img src="https://img.shields.io/badge/CLASS-ML%20%2F%20DEV-86EFAC?style=for-the-badge&amp;labelColor=0B2018" alt="ML / Dev" />
-  <img src="https://komarev.com/ghpvc/?username=25f2007362&amp;label=VISITORS&amp;color=16A34A&amp;style=for-the-badge" alt="Profile views" />
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=250&color=0:02120b,30:063d2d,60:0c7c59,100:34d399&text=ABHAY%20SINGH&fontColor=eafff7&fontSize=52&fontAlignY=38&desc=Code%20%E2%80%A2%20Build%20%E2%80%A2%20Level%20Up&descAlignY=58&animation=fadeIn" width="100%" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=2500&pause=900&color=72F2B8&center=true&vCenter=true&repeat=true&width=700&height=60&lines=Welcome+to+my+digital+space...;I+build%2C+learn%2C+break%2C+improve.;Machine+Learning+%7C+Java+%7C+Automation;Always+in+my+training+arc." alt="Typing animation" />
+
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="" />
+---
 
-### 01 / The Origin Arc
+<div align="center">
 
-> *The strongest version of me is still under development.*
+### 🌙 a little about me
 
-I'm Abhay, exploring machine learning, software development, and automation. I like understanding how things work beneath the surface — from how a model learns to how an execution engine runs.
+</div>
 
 ```python
-class Developer:
-    name = "Abhay"
-    current_arc = "Learning by building"
-    interests = ["Machine Learning", "Automation", "Software Engineering"]
-    focus = ["Feature Engineering", "Model Tuning", "Efficient Systems"]
-    philosophy = "Progress over perfection."
-
-    def next_move(self):
-        return "Learn. Build. Debug. Evolve."
+class Abhay:
+    def __init__(self):
+        self.mode = "learning + building"
+        self.focus = ["Machine Learning", "Java", "Automation"]
+        self.vibe = "calm, curious, locked in"
+        self.status = "always improving"
 ```
 
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### 02 / The Arsenal
+---
 
 <div align="center">
-  <sub><b>LANGUAGES &amp; TOOLS</b></sub><br/><br/>
-  <img src="https://skillicons.dev/icons?i=python,java,bash,git,github,vscode&amp;theme=dark" alt="Python, Java, Bash, Git, GitHub and VS Code" />
-  <br/><br/>
-  <sub><b>MACHINE LEARNING &amp; DATA SCIENCE</b></sub><br/><br/>
-  <img src="https://img.shields.io/badge/NumPy-0B2018?style=for-the-badge&amp;logo=numpy&amp;logoColor=A7F3D0" alt="NumPy" />
-  <img src="https://img.shields.io/badge/Pandas-0B2018?style=for-the-badge&amp;logo=pandas&amp;logoColor=86EFAC" alt="Pandas" />
-  <img src="https://img.shields.io/badge/scikit--learn-0B2018?style=for-the-badge&amp;logo=scikitlearn&amp;logoColor=BEF264" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/LightGBM-0B2018?style=for-the-badge&amp;logoColor=86EFAC" alt="LightGBM" />
-  <img src="https://img.shields.io/badge/CatBoost-0B2018?style=for-the-badge" alt="CatBoost" />
-  <img src="https://img.shields.io/badge/Kaggle-0B2018?style=for-the-badge&amp;logo=kaggle&amp;logoColor=6EE7B7" alt="Kaggle" />
-  <img src="https://img.shields.io/badge/Jupyter-0B2018?style=for-the-badge&amp;logo=jupyter&amp;logoColor=BEF264" alt="Jupyter" />
-  <br/><br/>
-  <sub><b>EXPLORING NEXT</b></sub><br/><br/>
-  <img src="https://skillicons.dev/icons?i=rust,cpp,cs&amp;theme=dark" alt="Exploring Rust, C++ and C sharp" />
+
+### ✨ current vibe
+
+<img src="https://img.shields.io/badge/Building-Cool%20stuff-0b1f17?style=for-the-badge&logo=github&logoColor=72F2B8" />
+<img src="https://img.shields.io/badge/Learning-Every%20day-0b1f17?style=for-the-badge&logo=bookstack&logoColor=72F2B8" />
+<img src="https://img.shields.io/badge/Focus-Growth-0b1f17?style=for-the-badge&logo=target&logoColor=72F2B8" />
+
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### 03 / The Training Arc
-
-| Quest | Current focus |
-| :--- | :--- |
-| **Machine intelligence** | Classification, ensemble learning, feature engineering |
-| **Model mastery** | Cross-validation, hyperparameter tuning, reducing overfitting |
-| **Systems & automation** | Low-latency keyboard and mouse automation concepts |
-| **Programming fundamentals** | Java, OOP, clean and maintainable code |
-
-<details>
-<summary><b>✦ Open the developer's notebook</b></summary>
-
-- Experiment with models; trust validation more than the leaderboard.
-- Keep learning the theory behind every implementation.
-- Build tools that solve real problems, not just demo well.
-- Make each project a little better than the last.
-
-</details>
-
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### 04 / Battle Statistics
+---
 
 <div align="center">
-  <img width="49%" src="./assets/stats.svg" alt="GitHub statistics and contribution streak" />
-  <img width="49%" src="./assets/languages.svg" alt="Languages in public repositories" />
-  <br/><br/>
-  <img width="100%" src="./assets/activity.svg" alt="GitHub contribution activity graph" />
-  <br/>
-  <sub>Updated daily by GitHub Actions. Statistics cover visible contributions over the past year and public, non-fork repositories.</sub>
+
+### ⚔️ tools I use
+
+<img src="https://skillicons.dev/icons?i=python,java,c,cpp,sklearn,git,github,vscode,linux&theme=dark" alt="Tools" />
+
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### 05 / The Contribution Quest
+---
 
 <div align="center">
-  <img width="100%" src="./assets/snake.svg" alt="Animated contribution snake" />
-  <br/>
-  <sub>One commit at a time. One chapter closer.</sub>
+
+### 🌿 featured energy
+
+<img src="https://github-stats-extended.vercel.app/api?username=YOUR_USERNAME&show_icons=true&hide_border=true&bg_color=00000000&title_color=72F2B8&text_color=34D399&icon_color=72F2B8&ring_color=72F2B8" width="48%" alt="GitHub statistics" />
+<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&hide_border=true&bg_color=00000000&title_color=72F2B8&text_color=34D399" width="48%" alt="Top languages" />
+
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### 06 / To Be Continued
+---
 
 <div align="center">
-  <a href="https://github.com/25f2007362?tab=repositories"><img src="https://img.shields.io/badge/EXPLORE%20MY%20REPOSITORIES-0B2018?style=for-the-badge&amp;logo=github&amp;logoColor=86EFAC" alt="Explore my repositories" /></a>
-  <br/><br/>
-  <i>Discipline when no one is watching. Curiosity when nothing makes sense.</i>
-  <br/><br/>
-  <b>✦ THE NEXT ARC IS ALREADY IN PROGRESS ✦</b>
-  <br/><br/>
-  <img width="100%" src="./assets/divider.svg" alt="" />
+
+### 📈 activity
+
+<img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=YOUR_USERNAME&bg_color=0b1f17&color=72F2B8&line=34D399&point=A7F3D0&area=true&hide_border=true" width="95%" alt="Contribution activity" />
+
 </div>
 
-<!-- Layout inspired by https://github.com/maurodesouza/profile-readme-generator.
-     Animation: DenverCoder1/readme-typing-svg and Platane/snk.
-     Original emerald banner and chapter divider are included in assets/. -->
+---
+
+<div align="center">
+
+### 🐍 contribution snake
+
+<img src="https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_USERNAME/output/github-contribution-grid-snake-dark.svg" alt="Contribution snake animation" />
+
+</div>
+
+---
+
+<div align="center">
+
+### 🌌 a few lines
+
+> move quietly, build loudly  
+> stay curious  
+> become better than yesterday
+
+<img src="https://komarev.com/ghpvc/?username=YOUR_USERNAME&style=for-the-badge&color=0c7c59&label=VISITORS" alt="Profile visits" />
+
+<br><br>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=120&color=0:02120b,30:063d2d,60:0c7c59,100:34d399" width="100%" alt="Footer" />
+
+</div>
