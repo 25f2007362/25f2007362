@@ -78,12 +78,12 @@ class Developer:
 ### 04 / 戦績 — Battle Statistics
 
 <div align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=25f2007362&amp;show_icons=true&amp;hide_border=true&amp;bg_color=151322&amp;title_color=EBA6CD&amp;text_color=D9CFEF&amp;icon_color=A78BFA&amp;rank_icon=github" alt="GitHub statistics" />
+  <img width="49%" src="https://github-stats-extended.vercel.app/api?username=25f2007362&amp;show_icons=true&amp;hide_border=true&amp;bg_color=151322&amp;title_color=EBA6CD&amp;text_color=D9CFEF&amp;icon_color=A78BFA&amp;rank_icon=github" alt="GitHub statistics" />
   <img width="49%" src="https://streak-stats.demolab.com?user=25f2007362&amp;theme=tokyonight&amp;hide_border=true&amp;background=151322&amp;ring=EBA6CD&amp;fire=EBA6CD&amp;currStreakLabel=EBA6CD&amp;sideNums=D9CFEF&amp;dates=A99DBE" alt="GitHub contribution streak" />
   <br/><br/>
-  <img width="56%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=25f2007362&amp;layout=compact&amp;hide_border=true&amp;bg_color=151322&amp;title_color=EBA6CD&amp;text_color=D9CFEF" alt="Languages in public repositories" />
+  <img width="56%" src="https://github-stats-extended.vercel.app/api/top-langs/?username=25f2007362&amp;layout=compact&amp;hide_border=true&amp;bg_color=151322&amp;title_color=EBA6CD&amp;text_color=D9CFEF" alt="Languages in public repositories" />
   <br/><br/>
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=25f2007362&amp;bg_color=151322&amp;color=EBA6CD&amp;line=A78BFA&amp;point=F7C9E3&amp;area=true&amp;hide_border=true&amp;custom_title=The%20Path%20of%20Progress" alt="GitHub contribution activity graph" />
+  <img width="100%" src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=25f2007362&amp;bg_color=151322&amp;color=EBA6CD&amp;line=A78BFA&amp;point=F7C9E3&amp;area=true&amp;hide_border=true&amp;custom_title=The%20Path%20of%20Progress" alt="GitHub contribution activity graph" />
 </div>
 
 <img src="./assets/divider.svg" width="100%" alt="" />
