@@ -88,17 +88,7 @@ class Developer:
 
 <img src="./assets/divider.svg" width="100%" alt="" />
 
-### 05 / The Contribution Quest
-
-<div align="center">
-  <img width="100%" src="./assets/snake.svg" alt="Animated contribution snake" />
-  <br/>
-  <sub>One commit at a time. One chapter closer.</sub>
-</div>
-
-<img src="./assets/divider.svg" width="100%" alt="" />
-
-### 06 / To Be Continued
+### 05 / To Be Continued
 
 <div align="center">
   <a href="https://github.com/25f2007362?tab=repositories"><img src="https://img.shields.io/badge/EXPLORE%20MY%20REPOSITORIES-0B2018?style=for-the-badge&amp;logo=github&amp;logoColor=86EFAC" alt="Explore my repositories" /></a>
